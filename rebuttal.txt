@@ -1,0 +1,13 @@
+We thank the reviewers for recognizing the motivation and benchmark improvements.
+
+Contribution and comparisons (3279, 6F08, 54A3).
+EviTrace uses an evolving evidence deficit to coordinate temporal retrieval and resolution allocation within a token budget. VideoAgent and VideoLucy investigate iterative retrieval and memory; REVEAL verifies evidence sufficiency; Q-Frame combines query-aware selection and resolution. Our contribution concerns the shared, updated control state: unresolved evidence changes both where to search next and how much visual detail to encode. Fig. 3 already matches candidate budgets and the six-iteration cap. Table 3 retains iterative retrieval and reports 64.0% accuracy versus 63.2% for the best uniform policy. These studies support the components; a deficit-only ablation is still needed to isolate the shared signal.
+
+Memory and stopping (0567, 3279, 54A3, 14B9).
+Section 3.1 explicitly acknowledges that timestamp support does not guarantee factual correctness. Conflicting observations remain unresolved. In Table 6, removing conflict deferral changes accuracy from 64.0% to 61.9% and premature stopping from 3.4% to 6.7%; 20% confirmed-memory corruption yields 61.1% and 8.3%. These quantify sensitivity, not natural confirmation-error frequency. The gate uses a disjoint, stratified 10% development split (T=1.37). Table 5 reports 63.5-64.0% accuracy across thresholds 0.70-0.80. Cross-scene post-acceptance retrieval and explicit correction of confirmed errors remain untested.
+
+Allocation details (0567, 3279, 14B9).
+Equation 2 combines question and deficit relevance (0.6/0.4); Equation 3 sets a 4096-token budget per round across 128/512/1024-pixel tiers, charging boundary anchors to that budget. Detail cues estimate spatial benefit; overlapping windows preserve temporal context. The lookup's calibration data, target, and entries require documentation distinct from the gate calibration. The spatial cues alone do not establish suitability for every motion or temporal question.
+
+Efficiency and scope (3279, 6F08, 54A3).
+Table 4 accumulates all retrieval rounds: EviTrace uses 21.7 encoded frames and 6.7K tokens versus 24.0 and 24.6K for Uniform-1024, with 64.0% versus 62.4% pooled accuracy. The 72.8% token saving therefore already includes the 2.1 average rounds. This establishes visual-token efficiency, while latency and iteration-matched agent comparisons remain unreported. The baseline's complete inference settings also need documentation; its reported scores should not be read as a model-wide performance ceiling. Validation covers Qwen3-VL-8B; additional backbones and independently annotated evidence localization are needed before broader generality or grounding claims.
